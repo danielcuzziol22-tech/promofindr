@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar Promoções – PromoFinder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>PromoFinder</h1>
+  <nav>
+    <a href="index.html">Página Inicial</a>
+    <a href="search.html">Buscar Produto</a>
+  </nav>
+</header>
+
+<section class="search-section">
+  <h2>Encontrar promoções</h2>
+  
+  <input type="text" id="productInput" placeholder="Digite o nome do produto (ex: tênis Nike)">
+  <button onclick="searchProduct()">Buscar</button>
+
+  <p>Ou cole a URL do produto:</p>
+  <input type="text" id="urlInput" placeholder="Cole aqui o link do produto">
+  <button onclick="searchURL()">Ir para o site do produto</button>
+
+  <div id="results"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

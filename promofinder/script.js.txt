@@ -1,0 +1,71 @@
+const featuredPromos = [
+  {
+    name: "PlayStation 5",
+    price: "R$ 3.299",
+    link: "https://www.amazon.com.br",
+  },
+  {
+    name: "Tênis Nike Air Max",
+    price: "R$ 499",
+    link: "https://www.netshoes.com.br",
+  },
+  {
+    name: "Smart TV 55\"",
+    price: "R$ 2.199",
+    link: "https://www.magazineluiza.com.br",
+  }
+];
+
+window.onload = function () {
+  const div = document.getElementById("featured");
+  if (!div) return;
+
+  featuredPromos.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <h3>${p.name}</h3>
+      <p>${p.price}</p>
+      <button onclick="window.open('${p.link}', '_blank')">
+        Ver Promoção
+      </button>
+    `;
+    div.appendChild(card);
+  });
+};
+
+function searchProduct() {
+  const input = document.getElementById("productInput");
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+
+  const texto = input.value.toLowerCase();
+
+  featuredPromos.forEach(p => {
+    if (p.name.toLowerCase().includes(texto)) {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>${p.price}</p>
+        <button onclick="window.open('${p.link}', '_blank')">
+          Ver Promoção
+        </button>
+      `;
+      results.appendChild(card);
+    }
+  });
+
+  if (results.innerHTML === "") {
+    results.innerHTML = "<p>Nenhuma promoção encontrada.</p>";
+  }
+}
+
+function searchURL() {
+  const url = document.getElementById("urlInput").value;
+  if (url.startsWith("http")) {
+    window.open(url, "_blank");
+  } else {
+    alert("Cole uma URL válida.");
+  }
+}
